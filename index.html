@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help Desk – Support Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="icons">▂▄▆ ◉ ▭</span></div>
+
+      <!-- SPLASH -->
+      <section class="screen splash active" id="splash">
+        <div class="avatar-big"></div>
+        <h1>Help Desk</h1>
+        <p class="sub">Suport Portal</p>
+        <p class="tag">
+          We are here to help!<br />Report issues. Get solutions.<br />Track progress.
+        </p>
+        <div class="loader"><span></span></div>
+      </section>
+
+      <!-- LOGIN -->
+      <section class="screen" id="login">
+        <button class="back" data-go="splash">←</button>
+        <h2>Welcome Back! </h2>
+        <p class="muted">Sign in to countinue</p>
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required />
+          <label>Password</label>
+          <div class="pw">
+            <input type="password" placeholder="Enter your password" required /><button
+              type="button"
+              class="eye"
+            >
+              👁
+            </button>
+          </div>
+          <div class="row between">
+            <label class="check"><input type="checkbox" /> Remember me</label>
+            <a href="#" class="link small">Forgot password?</a>
+          </div>
+          <button type="button" class="link center" id="faceBtn">Login with face id</button>
+          <button class="btn" type="submit">Login</button>
+          <p class="foot">
+            Dont have an account? <a href="#" data-go="signup" class="link">Sign up</a>
+          </p>
+        </form>
+        <div class="face" id="face"><div class="face-icon" id="faceIcon">☺</div></div>
+      </section>
+
+      <!-- SIGNUP -->
+      <section class="screen" id="signup">
+        <button class="back" data-go="login">←</button>
+        <h2>Create Account</h2>
+        <p class="muted">Join us to get started</p>
+        <form id="signupForm">
+          <label>Full Name</label><input id="suName" placeholder="Enter your full name" required />
+          <label>Email Address</label><input type="email" placeholder="Enter your email" required />
+          <label>Password</label>
+          <div class="pw">
+            <input type="password" id="p1" placeholder="Create a password" required /><button
+              type="button"
+              class="eye"
+            >
+              👁
+            </button>
+          </div>
+          <label>Confirm your password</label>
+          <div class="pw">
+            <input type="password" id="p2" placeholder="Confirm your password" required /><button
+              type="button"
+              class="eye"
+            >
+              👁
+            </button>
+          </div>
+          <p class="error" id="suErr"></p>
+          <button class="btn" type="submit">Sign Up</button>
+          <p class="foot">
+            Already have an account? <a href="#" data-go="login" class="link">login</a>
+          </p>
+        </form>
+      </section>
+
+      <!-- HOME -->
+      <section class="screen app" id="home">
+        <div class="hero">
+          <div class="row between">
+            <div>
+              <h3>Good morning.</h3>
+              <p class="name"><span class="userName">Dren Hoxha</span> 👋</p>
+            </div>
+            <span class="bell"></span>
+          </div>
+          <div class="search">
+            <input placeholder="Search ticket, articles..." /><span>🔍</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="stats">
+            <div class="stat" data-go="tickets">
+              <p> My tickets</p>
+              <b id="sAll">0</b><a>View all</a>
+            </div>
+            <div class="stat" data-go="tickets">
+              <p> Open tickets</p>
+              <b id="sOpen">0</b><a>View all</a>
+            </div>
+            <div class="stat" data-go="tickets">
+              <p>🔄 In Progress</p>
+              <b id="sProg">0</b><a>View all</a>
+            </div>
+            <div class="stat" data-go="tickets">
+              <p>✅ Resolved</p>
+              <b id="sRes">0</b><a>View all</a>
+            </div>
+          </div>
+          <div class="row between">
+            <h4>Recent tickets</h4>
+            <a class="link" data-go="tickets">View All</a>
+          </div>
+          <div id="recent"></div>
+        </div>
+      </section>
+
+      <!-- CREATE -->
+      <section class="screen app" id="create">
+        <button class="back" data-go="home">←</button>
+        <h2 class="it">Create New ticket!</h2>
+        <p class="muted small">Fill in the details below</p>
+        <form id="ticketForm">
+          <label>Category</label>
+          <select id="tCat" required>
+            <option value="">Select Category</option>
+            <option>IT</option>
+            <option>Network</option>
+            <option>Accounts</option>
+            <option>Email</option>
+          </select>
+          <label>Sub Category</label>
+          <select required>
+            <option value="">Select Sub category</option>
+            <option>Hardware</option>
+            <option>Software</option>
+            <option>Access</option>
+          </select>
+          <label>Priority</label>
+          <div class="prio">
+            <button type="button" data-p="Low" class="low">○ Low</button>
+            <button type="button" data-p="Medium" class="med active">○ Medium</button>
+            <button type="button" data-p="High" class="high">○ High</button>
+          </div>
+          <label>Subject</label><input id="tSub" placeholder="Enter a short subject" required />
+          <label>Description</label
+          ><textarea placeholder="Describe your issue in detail..." rows="3"></textarea>
+          <label>Attachment</label>
+          <label class="file"
+            >📄 <span id="fname">Add file</span><input type="file" id="tFile" hidden
+          /></label>
+          <small class="muted">(Max 10Mb)</small>
+          <button class="btn" type="submit">Submit Ticket</button>
+        </form>
+      </section>
+
+      <!-- TICKETS -->
+      <section class="screen app" id="tickets">
+        <h2 class="it">My Tickets</h2>
+        <div class="tabs">
+          <button class="active" data-f="All">All</button><button data-f="Open">Open</button
+          ><button data-f="In progress">In progress</button
+          ><button data-f="Resolved">Resolved</button>
+        </div>
+        <div class="row gap">
+          <div class="search bordered">
+            <span>🔍</span><input id="tSearch" placeholder="Search ticket..." />
+          </div>
+          <button class="filter">⛛</button>
+        </div>
+        <div id="list"></div>
+      </section>
+
+      <!-- CHAT -->
+      <section class="screen" id="chat">
+        <div class="row between">
+          <button class="back" data-go="tickets">←</button>
+          <div class="grow">
+            <h3 class="it">Conversation</h3>
+            <p class="small" id="chatId">#TKT-001</p>
+          </div>
+          <span>⋮</span>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <form class="composer" id="chatForm">
+          <input id="chatInput" placeholder="Type a message..." /><button>➤</button>
+        </form>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen app" id="profile">
+        <div class="row between"><button class="back" data-go="home">←</button><span>⚙</span></div>
+        <div class="pfp">👤</div>
+        <h2 class="center userName">Dren Hoxha</h2>
+        <p class="muted center small" id="pEmail">dh252675665@ubt-uni.net</p>
+        <ul class="menu">
+          <li>👤 Personal Information <span>›</span></li>
+          <li>🔒 Change Password <span>›</span></li>
+          <hr />
+          <li>📝 My Approvals <span>›</span></li>
+          <li>🔔 Notification Settings <span>›</span></li>
+          <li>⚙ App Settings <span>›</span></li>
+          <li>ⓘ About Us <span>›</span></li>
+          <hr />
+          <li class="logout" data-go="login">⇥ Logout</li>
+        </ul>
+      </section>
+
+      <!-- NAV -->
+      <nav class="nav" id="nav">
+        <button data-go="home">🏠<small>Home</small></button>
+        <button data-go="tickets">🎫<small>Tickets</small></button>
+        <button data-go="create" class="plus">＋</button>
+        <button data-go="chat">💬<small>Chat</small></button>
+        <button data-go="profile">👤<small>Profile</small></button>
+      </nav>
+      <div class="homebar"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
